@@ -1,0 +1,80 @@
+services:
+  user-service:
+    image: rzk/user-service:0.1
+    mem_limit: 700m
+    ports:
+      - "8082:8082"
+    networks:
+      - travel-network
+    depends_on:
+      - naming-server
+    environment:
+      - eureka.client.service-url.defaultZone=http://naming-server:8761/eureka
+    links:
+      - naming-server
+
+  travel-service:
+    image: rzk/travel-service:0.1
+    mem_limit: 1000m
+    ports:
+      - "8083:8083"
+    networks:
+      - travel-network
+    depends_on:
+      - naming-server
+    environment:
+      - eureka.client.service-url.defaultZone=http://naming-server:8761/eureka
+    links:
+      - naming-server
+
+  online-agency-service:
+    image: rzk/online-agency-service:0.1
+    mem_limit: 700m
+    ports:
+      - "8090:8090"
+    networks:
+      - travel-network
+    depends_on:
+      - naming-server
+      - favorite-service
+    environment:
+      - eureka.client.service-url.defaultZone=http://naming-server:8761/eureka
+    links:
+      - naming-server
+
+  favorite-service:
+    image: rzk/favorite-service:0.1
+    mem_limit: 1000m
+    ports:
+      - "8081:8081"
+    networks:
+      - travel-network
+    depends_on:
+      - naming-server
+    environment:
+      - eureka.client.service-url.defaultZone=http://naming-server:8761/eureka
+    links:
+      - naming-server
+  
+  naming-server:
+    image: rzk/naming-server:0.1
+    mem_limit: 700m
+    ports:
+      - "8761:8761"
+    networks:
+      - travel-network
+
+  api-gateway:
+    image: rzk/api-gateway:0.1
+    mem_limit: 700m
+    ports:
+      - "8765:8765"
+    networks:
+      - travel-network
+    depends_on:
+      - naming-server
+    environment:
+      - eureka.client.service-url.defaultZone=http://naming-server:8761/eureka
+
+networks:
+  travel-network:

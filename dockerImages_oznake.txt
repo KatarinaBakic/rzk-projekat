@@ -1,0 +1,57 @@
+03f1df39e6d7
+docker.io/rzk/api-gateway:0.1
+
+aefaa3fab9a4
+docker.io/rzk/config-server:0.1
+
+c48dd58fc73b
+docker.io/rzk/favorite-service:0.1
+
+1c05974c4c64
+docker.io/rzk/naming-server:0.1
+
+88cf4ed8e6da
+docker.io/rzk/online-agency-service:0.1
+
+05909a8b6655
+docker.io/rzk/travel-service:0.1
+
+5ae2b7f72d8f
+docker.io/rzk/user-service:0.1
+
+------------------------------------------------
+rzk/api-gateway:0.1
+rzk/config-server:0.1
+rzk/favorite-service:0.1
+rzk/naming-server:0.1
+rzk/travel-service:0.1
+rzk/user-service:0.1
+rzk/online-agency-service:0.1
+
+----------------------------------------------------------------------
+
+docker run -p 8081:8081 --name favorite-service --rm --network host rzk/favorite-service:0.1
+
+
+------------------------------------------------------------
+
+PRIMER KREIRANJA TAGA I PUSH NA DOCKER HUB:
+docker tag 5ae2b7f72d8f katarinabakicjovic95/user-service:0.1
+
+docker push katarinabakicjovic95/user-service:0.1
+----------------------------------------------------------------------------------------------------------------------------------
+https://hub.docker.com/repository/docker/katarinabakicjovic95/api-gateway/general
+https://hub.docker.com/repository/docker/katarinabakicjovic95/config-server/general
+https://hub.docker.com/repository/docker/katarinabakicjovic95/online-agency-service/general
+https://hub.docker.com/repository/docker/katarinabakicjovic95/travel-service/general
+https://hub.docker.com/repository/docker/katarinabakicjovic95/user-service/general
+https://hub.docker.com/repository/docker/katarinabakicjovic95/favorite-service/general
+https://hub.docker.com/repository/docker/katarinabakicjovic95/naming-server/general
+
+docker pull katarinabakicjovic95/api-gateway:0.1
+docker pull katarinabakicjovic95/config-server:0.1
+docker pull katarinabakicjovic95/online-agency-service:0.1
+docker pull katarinabakicjovic95/travel-service:0.1
+docker pull katarinabakicjovic95/user-service:0.1
+docker pull katarinabakicjovic95/favorite-service:0.1
+docker pull katarinabakicjovic95/naming-server:0.1

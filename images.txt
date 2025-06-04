@@ -1,0 +1,28 @@
+Copy access token
+Use this token as a password when you sign in from the Docker CLI client. Learn more⁠
+
+Make sure you copy your personal access token now. Your personal access token is only displayed once. It isn't stored and can't be retrieved later.
+
+Access token description
+
+Student's project
+
+Expires on
+
+Never
+
+Access permissions
+
+Read, Write, Delete
+
+To use the access token from your Docker CLI client:
+
+1. Run
+docker login -u katarinabakicjovic95
+
+2. At the password prompt, enter the personal access token.
+dckr_pat_VbMOBElitX6wmZy8YFRBsB6AC5Q
+
+Successfully built image 'docker.io/rzk/user-service:0.1'
+
+docker push rzk/user-service:0.1
