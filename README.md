@@ -13,6 +13,7 @@ Lombok, Bean Validation
 Docker i Docker Compose
 Maven
 
+
                          ┌──────────────────┐
      Klijent ──────────► │   API Gateway    │ :8765  (Basic Auth)
                          └────────┬─────────┘
@@ -30,6 +31,9 @@ Maven
  ┌───────────────────────────────────────────┐
  │            MySQL – rzkprojekat            │
  └───────────────────────────────────────────┘
+
+ naming-server (Eureka) :8761  – registar svih servisa
+ config-server          :8888  – centralizovana konfiguracija
 
 
  naming-server (Eureka) :8761  – registar svih servisa
